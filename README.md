@@ -1,0 +1,2 @@
+# SanalTerazi
+Sanal Terazi Uygulamasi
