@@ -1,0 +1,275 @@
+﻿<Window x:Class="SanalTerazi.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SanalTerazi - MECOPOS" Height="800" Width="1180" MinHeight="640" MinWidth="980"
+        Background="{StaticResource Bg}" FontFamily="Segoe UI" TextOptions.TextFormattingMode="Display"
+        WindowStartupLocation="CenterScreen" Closing="Window_Closing" SourceInitialized="Window_SourceInitialized">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="370"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ TERAZİ ============ -->
+        <Border Grid.Column="0" Margin="0,0,16,0" CornerRadius="18" BorderBrush="{StaticResource CardBorder}" BorderThickness="1">
+            <Border.Background>
+                <RadialGradientBrush Center="0.5,0.45" GradientOrigin="0.5,0.35" RadiusX="0.75" RadiusY="0.75">
+                    <GradientStop Color="#232B38" Offset="0"/>
+                    <GradientStop Color="#141920" Offset="1"/>
+                </RadialGradientBrush>
+            </Border.Background>
+        <Viewbox Stretch="Uniform" Margin="24">
+            <Canvas Width="640" Height="620">
+                <!-- Ürün (kutu) -->
+                <Canvas x:Name="ItemLayer" Canvas.Left="0" Canvas.Top="0" Width="640" Height="620" ClipToBounds="False">
+                    <Border x:Name="ItemBox" Width="200" Height="130" CornerRadius="6" Canvas.Left="220" Canvas.Top="104" Opacity="0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#E0A75E" Offset="0"/>
+                                <GradientStop Color="#B57A38" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="14" ShadowDepth="4" Opacity="0.5"/>
+                        </Border.Effect>
+                        <Grid>
+                            <Rectangle Width="34" Fill="#C99A55" HorizontalAlignment="Center"/>
+                            <TextBlock x:Name="ItemLabel" Text="" Foreground="#5A3B12" FontWeight="Bold" FontSize="16"
+                                       HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,8"/>
+                        </Grid>
+                        <Border.RenderTransform>
+                            <TranslateTransform x:Name="ItemMove" Y="0"/>
+                        </Border.RenderTransform>
+                    </Border>
+                </Canvas>
+
+                <!-- Kefe -->
+                <Canvas x:Name="Platter">
+                    <Canvas.RenderTransform>
+                        <TranslateTransform x:Name="PlatterMove" Y="0"/>
+                    </Canvas.RenderTransform>
+                    <Rectangle Canvas.Left="300" Canvas.Top="250" Width="40" Height="40" Fill="#6B7380"/>
+                    <Rectangle Canvas.Left="120" Canvas.Top="234" Width="400" Height="20" RadiusX="6" RadiusY="6">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#F2F4F7" Offset="0"/>
+                                <GradientStop Color="#9AA3AF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                        <Rectangle.Effect>
+                            <DropShadowEffect BlurRadius="10" ShadowDepth="3" Opacity="0.4"/>
+                        </Rectangle.Effect>
+                    </Rectangle>
+                </Canvas>
+
+                <!-- Gövde -->
+                <Path Fill="#2A313C" Stroke="#3C4552" StrokeThickness="2"
+                      Data="M 80,290 L 560,290 L 610,560 Q 612,580 592,580 L 48,580 Q 28,580 30,560 Z">
+                    <Path.Effect>
+                        <DropShadowEffect BlurRadius="24" ShadowDepth="8" Opacity="0.6"/>
+                    </Path.Effect>
+                </Path>
+                <Rectangle Canvas.Left="70" Canvas.Top="580" Width="60" Height="14" RadiusX="4" RadiusY="4" Fill="#0E1116"/>
+                <Rectangle Canvas.Left="510" Canvas.Top="580" Width="60" Height="14" RadiusX="4" RadiusY="4" Fill="#0E1116"/>
+
+                <!-- Ekran -->
+                <Border Canvas.Left="110" Canvas.Top="320" Width="420" Height="150" CornerRadius="10"
+                        Background="#0B0F0B" BorderBrush="#4A5361" BorderThickness="4">
+                    <Grid Margin="14,8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="StableInd" Text="● STABİL" Foreground="#173A1A" FontSize="14" FontWeight="Bold" Margin="0,0,16,0"/>
+                            <TextBlock x:Name="ZeroInd" Text="● SIFIR" Foreground="#173A1A" FontSize="14" FontWeight="Bold" Margin="0,0,16,0"/>
+                            <TextBlock x:Name="NetInd" Text="● NET" Foreground="#173A1A" FontSize="14" FontWeight="Bold"/>
+                        </StackPanel>
+                        <Grid Grid.Row="1">
+                            <TextBlock Text="888.888" FontFamily="Consolas" FontSize="76" FontWeight="Bold" Foreground="#0F2410"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,58,0"/>
+                            <TextBlock x:Name="Lcd" Text="0.000" FontFamily="Consolas" FontSize="76" FontWeight="Bold" Foreground="#5CFF6A"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,58,0">
+                                <TextBlock.Effect>
+                                    <DropShadowEffect Color="#5CFF6A" BlurRadius="18" ShadowDepth="0" Opacity="0.8"/>
+                                </TextBlock.Effect>
+                            </TextBlock>
+                            <TextBlock Text="kg" FontSize="30" FontWeight="Bold" Foreground="#5CFF6A"
+                                       HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,22"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Marka -->
+                <TextBlock Canvas.Left="110" Canvas.Top="490" Text="MECOPOS" FontSize="32" FontWeight="Black" Foreground="#D7DEE8"/>
+                <TextBlock Canvas.Left="282" Canvas.Top="504" Text="SANAL TERAZİ · TCP" FontSize="16" Foreground="#7D8796"/>
+                <Ellipse x:Name="ConnLed" Canvas.Left="500" Canvas.Top="500" Width="22" Height="22" Fill="#4A2020" Stroke="#111" StrokeThickness="2"/>
+                <TextBlock Canvas.Left="440" Canvas.Top="528" Width="140" TextAlignment="Center" x:Name="ConnText"
+                           Text="kapalı" FontSize="13" Foreground="#7D8796"/>
+            </Canvas>
+        </Viewbox>
+        </Border>
+
+        <!-- ============ KONTROL PANELİ ============ -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,2,0">
+
+                <!-- Tartım -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource CardIcon}" Background="#1E3A8A">
+                                <TextBlock Text="&#xE7C1;" FontFamily="Segoe MDL2 Assets" Foreground="#93C5FD" FontSize="14"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Tartım"/>
+                        </StackPanel>
+
+                        <TextBlock Style="{StaticResource Lbl}" Text="RASTGELE AĞIRLIK"/>
+                        <UniformGrid Columns="2" Margin="-4,0,-4,0">
+                            <Button Style="{StaticResource RangeBtn}" Background="#2563EB" Content="0 – 1 kg" Tag="0,1" Click="Range_Click"/>
+                            <Button Style="{StaticResource RangeBtn}" Background="#4F46E5" Content="1 – 3 kg" Tag="1,3" Click="Range_Click"/>
+                            <Button Style="{StaticResource RangeBtn}" Background="#7C3AED" Content="3 – 5 kg" Tag="3,5" Click="Range_Click"/>
+                            <Button Style="{StaticResource RangeBtn}" Background="#9333EA" Content="5 – 10 kg" Tag="5,10" Click="Range_Click"/>
+                        </UniformGrid>
+
+                        <TextBlock Style="{StaticResource Lbl}" Text="ELLE AĞIRLIK (kg)"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="90"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="ManualBox" FontSize="20" FontFamily="Consolas" Height="50" Padding="10,0" VerticalContentAlignment="Center"
+                                     KeyDown="ManualBox_KeyDown"/>
+                            <Button Grid.Column="1" Style="{StaticResource RangeBtn}" Background="#0EA5E9" Height="50" Margin="8,0,0,0"
+                                    FontSize="15" Content="Tart" Click="Manual_Click"/>
+                        </Grid>
+
+                        <UniformGrid Columns="2" Margin="-4,10,-4,0">
+                            <Button Style="{StaticResource RangeBtn}" Background="#DC2626" Height="42" FontSize="15" Content="Boşalt" Click="Clear_Click"/>
+                            <Button Style="{StaticResource RangeBtn}" Background="#475569" Height="42" FontSize="15" Content="Dara" Click="Tare_Click"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Bağlantı -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource CardIcon}" Background="#14532D">
+                                <TextBlock Text="&#xE839;" FontFamily="Segoe MDL2 Assets" Foreground="#86EFAC" FontSize="14"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="TCP Bağlantı"/>
+                        </StackPanel>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="100"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Lbl}" Text="BİLGİSAYAR IP"/>
+                                <TextBox x:Name="IpText" IsReadOnly="True" FontFamily="Consolas" Foreground="#5CFF6A" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource Lbl}" Text="PORT"/>
+                                <TextBox x:Name="PortBox" FontFamily="Consolas"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Button x:Name="StartBtn" Style="{StaticResource RangeBtn}" Background="#16A34A" Height="44" FontSize="15"
+                                Margin="0,14,0,0" Content="Sunucuyu Başlat" Click="Start_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Veri formatı -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource CardIcon}" Background="#78350F">
+                                <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" Foreground="#FCD34D" FontSize="14"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Veri Formatı"/>
+                        </StackPanel>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Lbl}" Text="ONDALIK"/>
+                                <ComboBox x:Name="DecimalsBox" SelectionChanged="Format_Changed">
+                                    <ComboBoxItem Content="2 hane"/>
+                                    <ComboBoxItem Content="3 hane"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource Lbl}" Text="SATIR SONU"/>
+                                <ComboBox x:Name="EolBox" SelectionChanged="Format_Changed">
+                                    <ComboBoxItem Content="CR"/>
+                                    <ComboBoxItem Content="CR + LF"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource Lbl}" Text="GÖNDERİM MODU"/>
+                        <ComboBox x:Name="ModeBox" SelectionChanged="Format_Changed">
+                            <ComboBoxItem Content="Sürekli (her 200 ms)"/>
+                            <ComboBoxItem Content="Sadece istek gelince"/>
+                            <ComboBoxItem Content="Sadece stabil olunca (1 kez)"/>
+                        </ComboBox>
+
+                        <Border Background="#0E1218" BorderBrush="#3B2F12" BorderThickness="1" CornerRadius="8"
+                                Padding="10,8" Margin="0,12,0,0">
+                            <DockPanel>
+                                <TextBlock Text="ÖRNEK" Foreground="{StaticResource Muted}" FontSize="11" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <TextBlock x:Name="SampleText" FontFamily="Consolas" FontSize="15" Foreground="#F5C451"/>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Günlük -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource CardIcon}" Background="#334155">
+                                <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" Foreground="#CBD5E1" FontSize="14"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Günlük"/>
+                        </StackPanel>
+                        <TextBox x:Name="LogBox" Height="120" IsReadOnly="True" FontFamily="Consolas" FontSize="12"
+                                 Foreground="#9FB0C5" Margin="0,10,0,0" Padding="8,6"
+                                 VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+                <!-- Hakkında -->
+                <Border Style="{StaticResource Card}" Margin="0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource CardIcon}" Background="#1E3A8A">
+                                <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" Foreground="#93C5FD" FontSize="14"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Hakkında"/>
+                        </StackPanel>
+                        <TextBlock Text="SanalTerazi" FontSize="16" FontWeight="Bold" Foreground="#D7DEE8" Margin="0,10,0,0"/>
+                        <TextBlock x:Name="VersionText" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,2,0,0"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#9FB0C5" FontSize="12" Margin="0,8,0,0"
+                                   Text="Kasa ve POS yazılımlarını test etmek için TCP üzerinden ağırlık gönderen sanal terazi."/>
+                        <TextBlock FontSize="13" Margin="0,8,0,0">
+                            <Hyperlink NavigateUri="https://mecopos.com" RequestNavigate="Link_RequestNavigate" Foreground="#60A5FA">mecopos.com</Hyperlink>
+                        </TextBlock>
+                        <TextBlock x:Name="CopyrightText" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
